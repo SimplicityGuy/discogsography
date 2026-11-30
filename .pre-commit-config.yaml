@@ -22,7 +22,7 @@ repos:
         args: [--autofix, --indent=2]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df  # frozen: 0.39.0
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
       - id: check-github-actions

@@ -19,103 +19,103 @@ classifiers = [
 license = {text = "PolyForm-Noncommercial-1.0.0"}
 dependencies = [
     # Core dependencies used across services
-    "aio-pika>=10.0.1",
+    "aio-pika>=10.2.3",
     "dict-hash>=1.3.7",
     "groovemap-agent-tools==0.1.0",
     "groovemap-runtime[all]==0.1.0",
-    "multidict>=6.9.1",
-    "neo4j-rust-ext>=6.3.1.0",
-    "orjson>=3.12.0",
-    "pika>=1.4.4",
-    "psycopg[binary]>=3.3.6",
-    "redis[hiredis]>=8.1.0",
+    "multidict>=7.2.1",
+    "neo4j-rust-ext>=6.4.1.0",
+    "orjson>=3.13.0",
+    "pika>=1.5.0",
+    "psycopg[binary]>=3.3.9",
+    "redis[hiredis]>=8.2.0",
     "structlog>=26.1.0",
     "tqdm>=4.70.1",
 ]
 
 [project.optional-dependencies]
 api = [
-    "anthropic>=1.8.0",
-    "cryptography>=50.0.1",
+    "anthropic>=2.14.0",
+    "cryptography>=50.0.2",
     "defusedxml>=0.7.1",
-    "fastapi>=0.141.1",
-    "httpx>=0.28.1",
-    "neo4j-rust-ext>=6.3.1.0",
-    "orjson>=3.12.0",
-    "psycopg[binary]>=3.3.6",
-    "pydantic>=2.13.5",
-    "pyotp>=2.10.0",
-    "pyyaml>=6.0.3",
-    "redis[hiredis]>=8.1.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "neo4j-rust-ext>=6.4.1.0",
+    "orjson>=3.13.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "pyotp>=2.12.2",
+    "pyyaml>=6.0.4",
+    "redis[hiredis]>=8.2.0",
     "slowapi>=0.1.10",
-    "sse-starlette>=3.4.11",
+    "sse-starlette>=3.7.1",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.53.0",
+    "uvicorn[standard]>=0.54.0",
 ]
 dashboard = [
-    "fastapi>=0.141.1",
-    "httpx>=0.28.1",
-    "neo4j-rust-ext>=6.3.1.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "neo4j-rust-ext>=6.4.1.0",
     "prometheus-client>=0.26.0",
-    "psycopg[binary]>=3.3.6",
-    "pydantic>=2.13.5",
-    "python-multipart>=0.0.32",
-    "uvicorn[standard]>=0.53.0",
-    "websockets>=17.1",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.54.0",
+    "websockets>=17.4",
 ]
 brainzgraphinator = [
-    "neo4j-rust-ext>=6.3.1.0",
+    "neo4j-rust-ext>=6.4.1.0",
 ]
 graphinator = [
-    "neo4j-rust-ext>=6.3.1.0",
+    "neo4j-rust-ext>=6.4.1.0",
 ]
 insights = [
-    "fastapi>=0.141.1",
-    "httpx>=0.28.1",
-    "uvicorn[standard]>=0.53.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "uvicorn[standard]>=0.54.0",
 ]
 tableinator = [
-    "psycopg[binary]>=3.3.6",
+    "psycopg[binary]>=3.3.9",
 ]
 brainztableinator = [
-    "psycopg[binary]>=3.3.6",
+    "psycopg[binary]>=3.3.9",
 ]
 dev = [
     "bandit>=1.9.4",
-    "mypy>=2.3.1",
-    "playwright>=1.63.0",
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.0",
+    "mypy>=2.4.1",
+    "playwright>=1.65.2",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "pytest-playwright>=0.9.0",
+    "pytest-playwright>=0.10.0",
     "pytest-timeout>=2.4.0",
-    "pre-commit>=4.6.2",
-    "ruff>=0.16.8",
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
     "types-defusedxml>=0.7.0.20260504",
-    "types-psutil>=7.2.2.20260906",
-    "types-pyyaml>=6.0.12.20260906",
-    "types-tqdm>=4.70.0.20260906",
+    "types-psutil>=7.2.2.20261122",
+    "types-pyyaml>=6.0.12.20261122",
+    "types-tqdm>=4.70.0.20261122",
 ]
 utilities = [
     "psutil>=7.2.2",
     "requests>=2.34.2",
 ]
 explore = [
-    "fastapi>=0.141.1",
-    "httpx>=0.28.1",
-    "orjson>=3.12.0",
-    "pydantic>=2.13.5",
-    "python-multipart>=0.0.32",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "orjson>=3.13.0",
+    "pydantic>=2.14.4",
+    "python-multipart>=0.0.34",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.53.0",
+    "uvicorn[standard]>=0.54.0",
 ]
 schema-init = [
-    "neo4j-rust-ext>=6.3.1.0",
-    "psycopg[binary]>=3.3.6",
+    "neo4j-rust-ext>=6.4.1.0",
+    "psycopg[binary]>=3.3.9",
     "structlog>=26.1.0",
 ]
 mcp-server = [
-    "mcp[cli]>=2.2.0",
+    "mcp[cli]>=2.3.0",
     "structlog>=26.1.0",
 ]
 all = [
@@ -255,24 +255,24 @@ packages = ["common"]
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "mypy>=2.3.1",
+    "mypy>=2.4.1",
     "pip-audit>=2.10.1",                   # Python dependency vulnerability scanning
-    "pre-commit>=4.6.2",
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.16.8",
-    "types-tqdm>=4.70.0.20260906",
+    "ruff>=0.17.6",
+    "types-tqdm>=4.70.0.20261122",
     "types-xmltodict>=1.0.1.20260518",
-    "types-psutil>=7.2.2.20260906",
+    "types-psutil>=7.2.2.20261122",
     "pytest-timeout>=2.4.0",
     "mdformat>=1.0.0",
     "mdformat-gfm>=1.0.0",
     # "mdformat-tables>=1.0.0",  # Disabled: requires mdformat<0.8.0
     "pytest-xdist>=3.8.0",
-    "fakeredis>=2.38.0",
-    "hypothesis>=6.168.1",
-    "pillow>=12.3.0",
+    "fakeredis>=2.41.0",
+    "hypothesis>=6.170.23",
+    "pillow>=13.0.0",
     "respx>=0.23.1",
 ]
 

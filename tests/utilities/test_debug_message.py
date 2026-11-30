@@ -46,6 +46,29 @@ def test_get_message_empty_queue() -> None:
     conn.close.assert_called_once()
 
 
+@pytest.mark.parametrize(
+    ("delivery_tag", "body", "error"),
+    [
+        (None, b'{"id": "1"}', "missing a delivery tag"),
+        (42, None, "missing a message body"),
+    ],
+)
+def test_get_message_handles_incomplete_response(delivery_tag, body, error, capsys) -> None:
+    conn = _fake_connection(b"{}")
+    channel = conn.channel.return_value
+    channel.basic_get.return_value = (MagicMock(delivery_tag=delivery_tag), None, body)
+
+    with patch.object(debug_message.pika, "BlockingConnection", return_value=conn):
+        assert debug_message.get_message_from_queue("q") is None
+
+    assert error in capsys.readouterr().out
+    if delivery_tag is None:
+        channel.basic_nack.assert_not_called()
+    else:
+        channel.basic_nack.assert_called_once_with(delivery_tag=delivery_tag, requeue=True)
+    conn.close.assert_called_once()
+
+
 def test_get_message_handles_exception(capsys) -> None:
     with patch.object(debug_message.pika, "BlockingConnection", side_effect=RuntimeError("nope")):
         assert debug_message.get_message_from_queue("q") is None
