@@ -38,10 +38,15 @@ def get_message_from_queue(
         method, _properties, body = channel.basic_get(queue=queue_name, auto_ack=False)
 
         if method:
+            delivery_tag = method.delivery_tag
+            if delivery_tag is None:
+                raise ValueError("RabbitMQ response is missing a delivery tag")
             # Reject the message to put it back in the queue before parsing
-            channel.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
+            channel.basic_nack(delivery_tag=delivery_tag, requeue=True)
 
             # Parse the message (safe to fail now — message is already requeued)
+            if body is None:
+                raise ValueError("RabbitMQ response is missing a message body")
             message: dict[str, Any] = json.loads(body)
             return message
         else:
