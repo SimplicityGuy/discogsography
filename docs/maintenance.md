@@ -594,6 +594,98 @@ docker-compose exec -T postgres psql \
   < backups/postgres-20250115.sql
 ```
 
+#### Upgrading an existing PostgreSQL 18 volume to 19
+
+The PostgreSQL 19 image cannot open an 18 data directory. Changing the image
+tag is sufficient only for a fresh installation. Existing installations need
+a separately scheduled migration; merging the dependency update does not
+migrate their data. Never run `docker compose down --volumes` during an
+upgrade, and never point PostgreSQL 19 at the existing 18 volume.
+
+Before recreating the PostgreSQL 18 container, stop all application writers,
+restart only the existing database container (which retains its 18 image),
+and make logical backups. Run these commands from the deployment directory;
+confirm `SHOW server_version` reports 18 before continuing. Back up every
+additional database separately if the instance contains more than the stock
+`discogsography` database.
+
+```bash
+set -euo pipefail
+umask 077
+mkdir -p backups
+stamp=$(date +%Y%m%d-%H%M%S)
+dump="backups/postgres-18-${stamp}.dump"
+
+docker compose stop
+docker start discogsography-postgres
+for attempt in $(seq 1 60); do
+  docker exec discogsography-postgres pg_isready -U discogsography -d discogsography && break
+  sleep 2
+done
+docker exec discogsography-postgres pg_isready -U discogsography -d discogsography
+docker exec discogsography-postgres psql -U discogsography -d discogsography -Atc 'SHOW server_version'
+test "$(docker exec discogsography-postgres psql -U discogsography -d discogsography -Atc 'SHOW server_version_num' | cut -c1-2)" = 18
+docker inspect --format '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql/data"}}{{.Name}}{{end}}{{end}}' discogsography-postgres
+
+docker exec discogsography-postgres pg_dump -U discogsography -d discogsography --format=custom > "$dump"
+docker exec discogsography-postgres pg_dumpall -U discogsography --globals-only > "backups/postgres-18-${stamp}-globals.sql"
+test -s "$dump"
+docker exec -i discogsography-postgres pg_restore --list < "$dump" > "${dump}.list"
+docker stop discogsography-postgres
+```
+
+Record the inspected old volume name and retain it unchanged. Copy the dumps
+off-host and verify a restore before the maintenance window. The globals
+backup contains sensitive role information: protect it, do not commit it,
+and review it rather than blindly replaying the already-created bootstrap
+role. Recreate any custom roles and tablespaces before restoring their
+objects; the stock installation already creates the `discogsography` role.
+
+With the PostgreSQL 19 compose revision checked out, choose an unused volume
+name for the new cluster. Create, or **merge into** an existing ignored
+`docker-compose.override.yml`, the following mapping. Do not overwrite other
+local overrides. Confirm the chosen volume does not already exist with
+`docker volume inspect discogsography_postgres_19_data`; an existing volume
+requires inspection or a different unused name, not deletion.
+
+```yaml
+volumes:
+  postgres_data:
+    name: discogsography_postgres_19_data
+```
+
+The override changes only the backing volume name; keep the compose
+`PGDATA` and mount path unchanged. Keep this override for **every subsequent
+start** so the new image cannot fall back to the old volume. Review
+`docker compose config --volumes` and the resolved `postgres_data` name with
+`docker compose config --format json | jq '.volumes.postgres_data'` before
+starting the new database. Restore while applications remain stopped:
+
+```bash
+docker compose up -d --no-deps postgres
+for attempt in $(seq 1 60); do
+  docker compose exec -T postgres pg_isready -U discogsography -d discogsography && break
+  sleep 2
+done
+docker compose exec -T postgres pg_isready -U discogsography -d discogsography
+docker compose exec -T postgres psql -U discogsography -d discogsography -Atc 'SHOW server_version'
+test "$(docker compose exec -T postgres psql -U discogsography -d discogsography -Atc 'SHOW server_version_num' | cut -c1-2)" = 19
+docker compose exec -T postgres pg_restore --exit-on-error -U discogsography -d discogsography < "$dump"
+docker compose exec -T postgres vacuumdb -U discogsography -d discogsography --analyze-in-stages
+```
+
+Confirm version 19, expected schemas, extensions, row counts, permissions and
+application smoke checks before resuming writers with `docker compose up -d`.
+Retain both the original volume and logical backups until acceptance.
+
+For rollback **before any new writes**, stop the 19 stack, return to the
+known-good 18 compose revision, and change only the override's
+`postgres_data.name` back to the recorded original volume name. Start the
+18 database and validate it before starting its matching application
+revision. Do not attach the 19 volume to the 18 image. After writers resume,
+the old volume is stale: rollback would lose new writes and requires a
+separate recovery/data-reconciliation plan, not a tag reversal.
+
 ## 📈 Performance Monitoring
 
 ### System Resources
