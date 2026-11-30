@@ -50,7 +50,7 @@ api = [
     "slowapi>=0.1.10",
     "sse-starlette>=3.7.1",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
 ]
 dashboard = [
     "fastapi>=0.165.0",
@@ -60,7 +60,7 @@ dashboard = [
     "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.4",
     "python-multipart>=0.0.34",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
     "websockets>=17.4",
 ]
 brainzgraphinator = [
@@ -72,7 +72,7 @@ graphinator = [
 insights = [
     "fastapi>=0.165.0",
     "httpx>=0.29.0",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
 ]
 tableinator = [
     "psycopg[binary]>=3.3.9",
@@ -107,7 +107,7 @@ explore = [
     "pydantic>=2.14.4",
     "python-multipart>=0.0.34",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
 ]
 schema-init = [
     "neo4j-rust-ext>=6.4.1.0",
