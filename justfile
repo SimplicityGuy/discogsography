@@ -106,7 +106,7 @@ update-uv:
         echo "$output"
     else
         exit_code=$?
-        if echo "$output" | grep -q "standalone installation scripts"; then
+        if echo "$output" | grep -Eq "standalone installation scripts|installed through an external package manager"; then
             echo "⏭️  Skipping uv self-update: uv was not installed via the standalone installer"
             exit 0
         fi
