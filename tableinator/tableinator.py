@@ -20,7 +20,7 @@ from common import (
     parse_postgres_host_port,
     setup_logging,
 )
-from orjson import loads
+from meteorjson import loads
 from psycopg import sql
 from psycopg.errors import DataError, IntegrityError, InterfaceError, OperationalError
 from psycopg.types.json import Jsonb

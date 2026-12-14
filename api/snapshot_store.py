@@ -5,7 +5,7 @@ import os
 import secrets
 from typing import Any
 
-import orjson
+import meteorjson
 import redis.asyncio as aioredis
 
 
@@ -80,7 +80,7 @@ class SnapshotStore:
         token = secrets.token_urlsafe(12)
         now = datetime.now(UTC)
         expires_at = now + timedelta(seconds=self._ttl_seconds)
-        payload = orjson.dumps(
+        payload = meteorjson.dumps(
             {
                 "nodes": nodes,
                 "center": center,
@@ -128,5 +128,5 @@ class SnapshotStore:
         raw = await self._redis.get(f"{self._KEY_PREFIX}{token}")
         if raw is None:
             return None
-        result: dict[str, Any] = orjson.loads(raw)
+        result: dict[str, Any] = meteorjson.loads(raw)
         return result

@@ -23,7 +23,7 @@ dependencies = [
     "groovemap-runtime[neo4j,postgres,rabbitmq]==0.1.0",
     "httpx>=0.29.0",
     "neo4j-rust-ext>=6.4.1.0",
-    "orjson>=3.13.0",
+    "meteorjson>=3.13.0,<4",
     "pika>=1.5.0",
     "prometheus-client>=0.26.0",
     "psycopg[binary]>=3.3.9",
