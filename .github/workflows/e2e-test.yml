@@ -37,6 +37,8 @@ jobs:
       max-parallel: 3  # Limit concurrent browser tests to prevent resource exhaustion
       matrix:
         include:
+          # Keep Safari on macOS 26, using Intel capacity: the hosted ARM pool
+          # failed to acquire runners before any browser test could start.
           # Desktop browsers
           - os: ubuntu-latest
             browser: chromium
@@ -48,20 +50,20 @@ jobs:
             browser-install: firefox
             flag: e2e-firefox
 
-          - os: macos-latest
+          - os: macos-26-intel
             browser: webkit
             browser-install: webkit
             flag: e2e-webkit
 
           # Mobile Safari on iPhone
-          - os: macos-latest
+          - os: macos-26-intel
             browser: webkit
             browser-install: webkit
             device: "iPhone 15"
             flag: e2e-iphone-15
 
           # Mobile Safari on iPad
-          - os: macos-latest
+          - os: macos-26-intel
             browser: webkit
             browser-install: webkit
             device: "iPad Pro 11"
@@ -82,7 +84,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: "🔧 Setup Node.js"
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -95,10 +97,10 @@ jobs:
           path: |
             ~/.cache/ms-playwright
             ~/Library/Caches/ms-playwright
-          key: ${{ runner.os }}-playwright-browsers-${{ matrix.browser }}-v${{ hashFiles('**/pyproject.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-browsers-${{ matrix.browser }}-v${{ hashFiles('**/pyproject.toml') }}
           restore-keys: |
-            ${{ runner.os }}-playwright-browsers-${{ matrix.browser }}-
-            ${{ runner.os }}-playwright-browsers-
+            ${{ runner.os }}-${{ runner.arch }}-playwright-browsers-${{ matrix.browser }}-
+            ${{ runner.os }}-${{ runner.arch }}-playwright-browsers-
 
       - name: 📦 Install dependencies
         run: just install-e2e

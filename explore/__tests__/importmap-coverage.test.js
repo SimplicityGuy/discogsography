@@ -64,6 +64,15 @@ describe('importmap covers all bare module specifiers in static/js', () => {
         expect(missing, `bare specifiers missing from importmap: ${JSON.stringify(missing, null, 2)}`).toEqual([]);
     });
 
+    it('production CDN imports use the exact dependency versions covered by tests', () => {
+        const imports = extractImportMap(indexHtml);
+        const lock = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package-lock.json'), 'utf8'));
+        for (const name of ['dompurify', 'marked']) {
+            const version = lock.packages[`node_modules/${name}`].version;
+            expect(imports[name]).toBe(`https://cdn.jsdelivr.net/npm/${name}@${version}/+esm`);
+        }
+    });
+
     it('importmap is defined before the first <script type="module">', () => {
         const importMapIdx = indexHtml.indexOf('<script type="importmap"');
         const firstModuleIdx = indexHtml.indexOf('<script type="module"');
