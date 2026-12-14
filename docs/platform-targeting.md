@@ -15,7 +15,13 @@ The wheel filename has an invalid platform tag: Unknown platform tag format: ios
 
 ## Solution
 
-We use uv's built-in environment restrictions feature to limit which platform wheels are included in `uv.lock`.
+We use uv's built-in environment restrictions feature to resolve the CPython runtimes used by Docker, CI, and local
+development on our four supported OS/CPU targets. The Python compatibility range remains `>=3.13`, including future
+CPython versions. PyPy is outside these deployment and development targets.
+
+Explicitly selecting CPython also prevents updates from failing while uv tries to resolve binary-only dependencies for
+alternative implementations. For example, updating cryptography to 51.0.1 exposed a PyPy 3.15 resolver fork in which
+psycopg binary wheels were unavailable.
 
 ### Configuration
 
@@ -25,17 +31,17 @@ In `pyproject.toml`, we've added:
 [tool.uv]
 environments = [
     # Only support Linux platforms that we build for in CI/CD
-    "sys_platform == 'linux' and platform_machine == 'x86_64'",  # linux/amd64
-    "sys_platform == 'linux' and platform_machine == 'aarch64'",  # linux/arm64
+    "implementation_name == 'cpython' and platform_python_implementation == 'CPython' and sys_platform == 'linux' and platform_machine == 'x86_64'",  # linux/amd64
+    "implementation_name == 'cpython' and platform_python_implementation == 'CPython' and sys_platform == 'linux' and platform_machine == 'aarch64'",  # linux/arm64
     # Also support local development on macOS
-    "sys_platform == 'darwin' and platform_machine == 'x86_64'",  # macOS Intel
-    "sys_platform == 'darwin' and platform_machine == 'arm64'",   # macOS Apple Silicon
+    "implementation_name == 'cpython' and platform_python_implementation == 'CPython' and sys_platform == 'darwin' and platform_machine == 'x86_64'",  # macOS Intel
+    "implementation_name == 'cpython' and platform_python_implementation == 'CPython' and sys_platform == 'darwin' and platform_machine == 'arm64'",   # macOS Apple Silicon
 ]
 ```
 
 ### Supported Platforms
 
-This configuration ensures `uv.lock` only includes wheels for:
+This configuration resolves CPython dependencies for:
 
 1. **Linux amd64** (x86_64) - Used in production Docker containers
 1. **Linux arm64** (aarch64) - Used in production Docker containers on ARM
