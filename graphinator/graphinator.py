@@ -21,8 +21,8 @@ from common import (
 )
 from common.credit_roles import categorize_role
 from common.db_resilience import DatabaseUnavailableError
+from meteorjson import loads
 from neo4j.exceptions import ServiceUnavailable, SessionExpired, TransientError
-from orjson import loads
 
 from graphinator.batch_processor import BatchConfig, Neo4jBatchProcessor
 from graphinator.catalog_contract import (

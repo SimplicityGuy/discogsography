@@ -37,6 +37,8 @@ jobs:
       max-parallel: 3  # Limit concurrent browser tests to prevent resource exhaustion
       matrix:
         include:
+          # Keep Safari on macOS 26, using Intel capacity: the hosted ARM pool
+          # failed to acquire runners before any browser test could start.
           # Desktop browsers
           - os: ubuntu-latest
             browser: chromium
@@ -48,20 +50,20 @@ jobs:
             browser-install: firefox
             flag: e2e-firefox
 
-          - os: macos-latest
+          - os: macos-26-intel
             browser: webkit
             browser-install: webkit
             flag: e2e-webkit
 
           # Mobile Safari on iPhone
-          - os: macos-latest
+          - os: macos-26-intel
             browser: webkit
             browser-install: webkit
             device: "iPhone 15"
             flag: e2e-iphone-15
 
           # Mobile Safari on iPad
-          - os: macos-latest
+          - os: macos-26-intel
             browser: webkit
             browser-install: webkit
             device: "iPad Pro 11"

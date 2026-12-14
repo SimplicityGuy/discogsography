@@ -7,8 +7,8 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from aio_pika.abc import AbstractIncomingMessage
+from meteorjson import dumps
 from neo4j.exceptions import ServiceUnavailable, SessionExpired
-from orjson import dumps
 import pytest
 
 import brainzgraphinator.brainzgraphinator as bgmod
