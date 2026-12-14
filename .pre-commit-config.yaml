@@ -39,7 +39,7 @@ repos:
   #       files: '^(README\.md|CLAUDE\.md|docs/.*\.md|[^/]+/README\.md|[^/]+/.*\.md)$'
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4  # frozen: v0.17.7
     hooks:
       - id: ruff
         args: [--fix]
@@ -54,7 +54,7 @@ repos:
         args: [-x, "tests", -s, "B608"]  # B608 skipped: all user input uses parameterized %s queries
 
   - repo: https://github.com/hadolint/hadolint
-    rev: 2eece55955ced00200be9729e9728cb7dacca505  # frozen: v2.15.1
+    rev: 362774a60f0f9bec4aabb7c6c367a7c40630ee00  # frozen: v2.16.1
     hooks:
       # `language: system` — lints with the hadolint binary on PATH, not this rev.
       # CI installs that binary in .github/workflows/code-quality.yml; keep the two
