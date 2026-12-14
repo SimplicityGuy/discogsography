@@ -97,10 +97,10 @@ jobs:
           path: |
             ~/.cache/ms-playwright
             ~/Library/Caches/ms-playwright
-          key: ${{ runner.os }}-playwright-browsers-${{ matrix.browser }}-v${{ hashFiles('**/pyproject.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-browsers-${{ matrix.browser }}-v${{ hashFiles('**/pyproject.toml') }}
           restore-keys: |
-            ${{ runner.os }}-playwright-browsers-${{ matrix.browser }}-
-            ${{ runner.os }}-playwright-browsers-
+            ${{ runner.os }}-${{ runner.arch }}-playwright-browsers-${{ matrix.browser }}-
+            ${{ runner.os }}-${{ runner.arch }}-playwright-browsers-
 
       - name: 📦 Install dependencies
         run: just install-e2e

@@ -291,6 +291,16 @@ jobs:
       - name: 📦 Install dependencies
         run: just install
 
+      # The regional Azure mirror timed out before any dashboard test started.
+      # Keep Ubuntu's signed repositories, using their primary HTTPS endpoints.
+      - name: 🌐 Use primary Ubuntu mirrors for browser dependencies
+        run: |
+          for mirror_list in /etc/apt/apt-mirrors.txt /etc/apt/apt-security-mirrors.txt; do
+            if [ -f "$mirror_list" ]; then
+              sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' "$mirror_list"
+            fi
+          done
+
       - name: 🎭 Install Playwright browsers
         run: |
           uv run playwright install chromium
