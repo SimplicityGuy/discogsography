@@ -136,25 +136,10 @@ updates:
         patterns:
           - "*"
 
-  # Python dependencies for all services
-  # Using pip ecosystem as uv is not directly supported yet
+  # Python workspace: the root uv.lock covers every service member.
   # nosemgrep: package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown
-  - package-ecosystem: "pip"
-    directories:
-      - "/"  # Root project
-      - "/api"
-      - "/brainzgraphinator"
-      - "/brainztableinator"
-      - "/common"
-      - "/common/agent-tools"
-      - "/dashboard"
-      - "/explore"
-      - "/graphinator"
-      - "/insights"
-      - "/mcp-server"
-      - "/schema-init"
-      - "/tableinator"
-      - "/utilities"
+  - package-ecosystem: "uv"
+    directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -171,11 +156,11 @@ updates:
       - "SimplicityGuy"
     open-pull-requests-limit: 10
     groups:
-      pip-security:
+      uv-security:
         applies-to: security-updates
         patterns:
           - "*"
-      pip-version:
+      uv-version:
         applies-to: version-updates
         patterns:
           - "*"
