@@ -24,7 +24,7 @@ dependencies = [
     "groovemap-runtime[neo4j,postgres]==0.1.0",
     "httpx>=0.29.0",
     "neo4j-rust-ext>=6.4.1.0",
-    "orjson>=3.13.0",
+    "meteorjson>=3.13.0,<4",
     "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.4",
     "pyotp>=2.12.2",
