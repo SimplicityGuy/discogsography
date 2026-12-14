@@ -220,9 +220,9 @@ describe('light palette (regression discogsography-68oe)', () => {
      * top-level block matching `selector`, e.g. the bare `:root { ... }`
      * dark-default block or the `:root:not(.dark) { ... }` light override.
      */
-    function extractCustomProps(css, selectorPattern) {
-        const blockMatch = css.match(new RegExp(`${selectorPattern}\\s*\\{([^}]*)\\}`));
-        expect(blockMatch, `expected a ${selectorPattern} block to exist in styles.css`).toBeTruthy();
+    function extractCustomProps(css, blockPattern) {
+        const blockMatch = css.match(blockPattern);
+        expect(blockMatch, `expected a ${blockPattern} block to exist in styles.css`).toBeTruthy();
         const body = blockMatch[1];
         const props = {};
         for (const m of body.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
@@ -238,8 +238,8 @@ describe('light palette (regression discogsography-68oe)', () => {
 
     it('overrides every dark-default background/text/border token with a distinct light value', () => {
         const css = readFileSync(resolve(__dirname, '..', 'static', 'css', 'styles.css'), 'utf-8');
-        const darkDefaults = extractCustomProps(css, ':root');
-        const lightOverrides = extractCustomProps(css, ':root:not\\(\\.dark\\)');
+        const darkDefaults = extractCustomProps(css, /:root\s*\{([^}]*)\}/);
+        const lightOverrides = extractCustomProps(css, /:root:not\(\.dark\)\s*\{([^}]*)\}/);
 
         const criticalTokens = [
             '--bg-void', '--bg-deep', '--card-bg', '--inner-bg',

@@ -19,7 +19,7 @@ license = {text = "PolyForm-Noncommercial-1.0.0"}
 dependencies = [
     "aio-pika>=10.2.3",
     "groovemap-runtime[postgres,rabbitmq]==0.1.0",
-    "orjson>=3.13.0",
+    "meteorjson>=3.13.0,<4",
     "psycopg[binary]>=3.3.9",
     "structlog>=26.1.0",
 ]
