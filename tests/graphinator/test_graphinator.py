@@ -9,7 +9,7 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from aio_pika.abc import AbstractIncomingMessage
-from orjson import dumps
+from meteorjson import dumps
 import pytest
 
 from graphinator.graphinator import (
