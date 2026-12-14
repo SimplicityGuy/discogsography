@@ -20,8 +20,8 @@ from common import (
     neo4j_security_kwargs,
     setup_logging,
 )
+from meteorjson import loads
 from neo4j.exceptions import ServiceUnavailable, SessionExpired
-from orjson import loads
 
 from brainzgraphinator.catalog_contract import (
     AMQP_EXCHANGE_TYPE,
