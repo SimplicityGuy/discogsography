@@ -21,7 +21,7 @@ dependencies = [
     "fastapi>=0.165.0",
     "groovemap-runtime==0.1.0",
     "httpx>=0.29.0",
-    "orjson>=3.13.0",
+    "meteorjson>=3.13.0,<4",
     "pydantic>=2.14.4",
     "python-multipart>=0.0.34",
     "structlog>=26.1.0",

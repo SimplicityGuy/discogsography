@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 import httpx
-import orjson
+import meteorjson
 from prometheus_client import REGISTRY, Counter, Gauge, generate_latest
 from pydantic import BaseModel
 import uvicorn
@@ -524,7 +524,7 @@ class DashboardApp:
         if not self.websocket_connections:
             return
 
-        message = orjson.dumps(
+        message = meteorjson.dumps(
             {
                 "type": "metrics_update",
                 "data": metrics.model_dump(mode="json"),
@@ -714,7 +714,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         # Send initial metrics
         if dashboard and dashboard.latest_metrics:
             await websocket.send_text(
-                orjson.dumps(
+                meteorjson.dumps(
                     {
                         "type": "metrics_update",
                         "data": dashboard.latest_metrics.model_dump(mode="json"),

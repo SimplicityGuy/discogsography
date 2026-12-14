@@ -21,7 +21,7 @@ dependencies = [
     "aio-pika>=10.2.3",
     "groovemap-runtime[neo4j,rabbitmq]==0.1.0",
     "neo4j-rust-ext>=6.4.1.0",
-    "orjson>=3.13.0",
+    "meteorjson>=3.13.0,<4",
     "structlog>=26.1.0",
 ]
 
