@@ -24,7 +24,7 @@ USER="${NEO4J_USER:-neo4j}"
 PASSWORD="${NEO4J_PASSWORD:-discogsography}"
 
 echo "🔍 Checking Neo4j container '${CONTAINER}' is running..."
-if ! docker inspect --format '{{.State.Running}}' "${CONTAINER}" 2>/dev/null | grep -q true; then
+if [[ "$(docker inspect --format '{{.State.Running}}' "${CONTAINER}" 2>/dev/null)" != "true" ]]; then
   echo "❌ Container '${CONTAINER}' is not running. Start it first with: docker compose up -d neo4j"
   exit 1
 fi

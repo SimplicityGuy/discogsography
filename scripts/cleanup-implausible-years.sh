@@ -72,7 +72,7 @@ run_pg() {
 
 # ── Neo4j ──────────────────────────────────────────────────────────────────
 echo "🔍 Checking Neo4j container '${NEO4J_CONTAINER}' is running..."
-if ! docker inspect --format '{{.State.Running}}' "${NEO4J_CONTAINER}" 2>/dev/null | grep -q true; then
+if [[ "$(docker inspect --format '{{.State.Running}}' "${NEO4J_CONTAINER}" 2>/dev/null)" != "true" ]]; then
   echo "❌ Container '${NEO4J_CONTAINER}' is not running. Start it first with: docker compose up -d neo4j"
   exit 1
 fi
@@ -94,7 +94,7 @@ echo ""
 
 # ── PostgreSQL ───────────────────────────────────────────────────────────────
 echo "🔍 Checking PostgreSQL container '${POSTGRES_CONTAINER}' is running..."
-if ! docker inspect --format '{{.State.Running}}' "${POSTGRES_CONTAINER}" 2>/dev/null | grep -q true; then
+if [[ "$(docker inspect --format '{{.State.Running}}' "${POSTGRES_CONTAINER}" 2>/dev/null)" != "true" ]]; then
   echo "❌ Container '${POSTGRES_CONTAINER}' is not running. Start it first with: docker compose up -d postgres"
   exit 1
 fi
