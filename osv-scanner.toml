@@ -11,3 +11,13 @@
 # Upstream affects >=0.11.0,<0.12.1; OSV incorrectly starts its range at zero.
 # 0.10.4 keeps pos outside the buffer, so the inline-cursor panic bug is absent.
 # tests/common/test_security_advisory_scope.py rejects affected or unreviewed lock versions.
+
+# https://github.com/advisories/GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940, also in .pip-audit-ignores)
+# ImageMath INT32_MIN / -1 SIGFPE on crafted mode-I TIFFs. No patched pillow release exists as
+# of 2026-12-23. pillow is a dev-only dependency, imported only by
+# scripts/generate_brand_assets.py, which never runs ImageMath on untrusted images; it is absent
+# from the deployed runtime. Revisit when a patched release ships. Keep every other advisory blocking.
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+effectiveUntil = 2027-01-23
+reason = "Dev-only pillow (brand-asset script) never runs ImageMath on untrusted input; no upstream fix is released. Temporary exception expires 2027-01-23."
