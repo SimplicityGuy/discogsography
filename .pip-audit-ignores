@@ -8,3 +8,4 @@
 # which remain. Only add entries here when no fix is available upstream.
 #
 # Format: VULN-ID  # package==version — short description (date added)
+CVE-2026-137940  # pillow==13.0.0 — ImageMath INT32_MIN ÷ -1 SIGFPE on crafted mode-I TIFFs; no fixed release yet. Dev-only dep, used only by scripts/generate_brand_assets.py, which never runs ImageMath on untrusted input (2026-12-23)
