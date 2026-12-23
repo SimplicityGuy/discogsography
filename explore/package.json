@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "dompurify": "^3.5.1",
-    "marked": "^18.4.2"
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

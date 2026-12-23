@@ -153,9 +153,9 @@ conn.commit()
 conn.close()
 print(count)
 ") || {
-  echo "Error: Migration failed."
-  exit 1
-}
+    echo "Error: Migration failed."
+    exit 1
+  }
 
 echo ""
 echo "Migrated ${MIGRATED} OAuth token(s)."

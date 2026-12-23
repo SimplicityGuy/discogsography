@@ -18,19 +18,19 @@ classifiers = [
 ]
 license = {text = "PolyForm-Noncommercial-1.0.0"}
 dependencies = [
-    "aio-pika>=10.2.3",
-    "fastapi>=0.165.0",
+    "aio-pika>=10.2.7",
+    "fastapi>=0.168.4",
     "groovemap-runtime[neo4j,postgres,rabbitmq]==0.1.0",
     "httpx>=0.29.0",
     "neo4j-rust-ext>=6.4.1.0",
     "meteorjson>=3.13.0,<4",
-    "pika>=1.5.0",
-    "prometheus-client>=0.26.0",
-    "psycopg[binary]>=3.3.9",
+    "pika>=1.5.2",
+    "prometheus-client>=0.27.0",
+    "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
-    "python-multipart>=0.0.34",
+    "python-multipart>=0.0.37",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.58.0",
     "websockets>=17.4",
 ]
 

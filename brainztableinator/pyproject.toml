@@ -17,10 +17,10 @@ classifiers = [
 ]
 license = {text = "PolyForm-Noncommercial-1.0.0"}
 dependencies = [
-    "aio-pika>=10.2.3",
+    "aio-pika>=10.2.7",
     "groovemap-runtime[postgres,rabbitmq]==0.1.0",
     "meteorjson>=3.13.0,<4",
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
     "structlog>=26.1.0",
 ]
 
