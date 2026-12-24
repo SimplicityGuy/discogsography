@@ -17,21 +17,21 @@ classifiers = [
 ]
 license = {text = "PolyForm-Noncommercial-1.0.0"}
 dependencies = [
-    "anthropic>=2.14.0",
-    "cryptography>=50.0.2",
-    "fastapi>=0.165.0",
+    "anthropic>=2.24.0",
+    "cryptography>=51.0.1",
+    "fastapi>=0.168.4",
     "groovemap-agent-tools==0.1.0",
     "groovemap-runtime[neo4j,postgres]==0.1.0",
     "httpx>=0.29.0",
     "neo4j-rust-ext>=6.4.1.0",
     "meteorjson>=3.13.0,<4",
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
-    "pyotp>=2.12.2",
-    "redis[hiredis]>=8.2.0",
+    "pyotp>=2.12.5",
+    "redis[hiredis]>=8.2.1",
     "slowapi>=0.1.10",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [project.scripts]

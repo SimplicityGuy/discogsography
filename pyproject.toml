@@ -19,48 +19,48 @@ classifiers = [
 license = {text = "PolyForm-Noncommercial-1.0.0"}
 dependencies = [
     # Core dependencies used across services
-    "aio-pika>=10.2.3",
+    "aio-pika>=10.2.7",
     "dict-hash>=1.3.7",
     "groovemap-agent-tools==0.1.0",
     "groovemap-runtime[all]==0.1.0",
-    "multidict>=7.2.1",
+    "multidict>=7.3.0",
     "neo4j-rust-ext>=6.4.1.0",
     "meteorjson>=3.13.0,<4",
-    "pika>=1.5.0",
-    "psycopg[binary]>=3.3.9",
-    "redis[hiredis]>=8.2.0",
+    "pika>=1.5.2",
+    "psycopg[binary]>=3.3.10",
+    "redis[hiredis]>=8.2.1",
     "structlog>=26.1.0",
-    "tqdm>=4.70.1",
+    "tqdm>=4.70.2",
 ]
 
 [project.optional-dependencies]
 api = [
-    "anthropic>=2.14.0",
-    "cryptography>=50.0.2",
+    "anthropic>=2.24.0",
+    "cryptography>=51.0.1",
     "defusedxml>=0.7.1",
-    "fastapi>=0.165.0",
+    "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "neo4j-rust-ext>=6.4.1.0",
     "meteorjson>=3.13.0,<4",
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
-    "pyotp>=2.12.2",
-    "pyyaml>=6.0.4",
-    "redis[hiredis]>=8.2.0",
+    "pyotp>=2.12.5",
+    "pyyaml>=6.0.5",
+    "redis[hiredis]>=8.2.1",
     "slowapi>=0.1.10",
-    "sse-starlette>=3.7.1",
+    "sse-starlette>=4.0.1",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 dashboard = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "neo4j-rust-ext>=6.4.1.0",
-    "prometheus-client>=0.26.0",
-    "psycopg[binary]>=3.3.9",
+    "prometheus-client>=0.27.0",
+    "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
-    "python-multipart>=0.0.34",
-    "uvicorn[standard]>=0.55.0",
+    "python-multipart>=0.0.37",
+    "uvicorn[standard]>=0.58.0",
     "websockets>=17.4",
 ]
 brainzgraphinator = [
@@ -70,52 +70,52 @@ graphinator = [
     "neo4j-rust-ext>=6.4.1.0",
 ]
 insights = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.168.4",
     "httpx>=0.29.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 tableinator = [
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
 ]
 brainztableinator = [
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
 ]
 dev = [
     "bandit>=1.9.4",
-    "mypy>=2.4.1",
-    "playwright>=1.65.2",
+    "mypy>=2.5.0",
+    "playwright>=1.66.1",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
     "pytest-playwright>=0.10.0",
     "pytest-timeout>=2.4.0",
     "pre-commit>=4.7.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.8",
     "types-defusedxml>=0.7.0.20260504",
-    "types-psutil>=7.2.2.20261122",
-    "types-pyyaml>=6.0.12.20261122",
-    "types-tqdm>=4.70.0.20261122",
+    "types-psutil>=7.2.2.20261217",
+    "types-pyyaml>=6.0.12.20261220",
+    "types-tqdm>=4.70.0.20261217",
 ]
 utilities = [
     "psutil>=7.2.2",
     "requests>=2.34.2",
 ]
 explore = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "meteorjson>=3.13.0,<4",
     "pydantic>=2.14.4",
-    "python-multipart>=0.0.34",
+    "python-multipart>=0.0.37",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 schema-init = [
     "neo4j-rust-ext>=6.4.1.0",
-    "psycopg[binary]>=3.3.9",
+    "psycopg[binary]>=3.3.10",
     "structlog>=26.1.0",
 ]
 mcp-server = [
-    "mcp[cli]>=2.3.0",
+    "mcp[cli]>=2.4.0",
     "structlog>=26.1.0",
 ]
 all = [
@@ -255,23 +255,23 @@ packages = ["common"]
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "mypy>=2.4.1",
+    "mypy>=2.5.0",
     "pip-audit>=2.10.1",                   # Python dependency vulnerability scanning
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.6",
-    "types-tqdm>=4.70.0.20261122",
-    "types-xmltodict>=1.0.1.20260518",
-    "types-psutil>=7.2.2.20261122",
+    "ruff>=0.17.8",
+    "types-tqdm>=4.70.0.20261217",
+    "types-xmltodict>=1.1.1.20261220",
+    "types-psutil>=7.2.2.20261217",
     "pytest-timeout>=2.4.0",
     "mdformat>=1.0.0",
     "mdformat-gfm>=1.0.0",
     # "mdformat-tables>=1.0.0",  # Disabled: requires mdformat<0.8.0
-    "pytest-xdist>=3.8.0",
-    "fakeredis>=2.41.0",
-    "hypothesis>=6.170.23",
+    "pytest-xdist>=3.9.0",
+    "fakeredis>=2.42.0",
+    "hypothesis>=6.177.1",
     "pillow>=13.0.0",
     "respx>=0.23.1",
 ]
